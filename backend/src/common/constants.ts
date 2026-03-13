@@ -1,0 +1,60 @@
+export const GRADE_CODES = ['S', 'A', 'B', 'C', 'D', 'E', 'F'] as const;
+export type GradeCode = typeof GRADE_CODES[number];
+
+export const EVENT_CODES = ['MS', 'WS', 'MD', 'WD', 'XD'] as const;
+export type EventCode = typeof EVENT_CODES[number];
+
+export const COMPETITION_TYPES = ['NATIONAL', 'REGIONAL'] as const;
+export type CompetitionType = typeof COMPETITION_TYPES[number];
+
+export const APPROVAL_STATUS = {
+  PENDING: 'PENDING',
+  AUTO_APPROVED: 'AUTO_APPROVED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+} as const;
+
+export const CONFIDENCE_THRESHOLD = {
+  AUTO_APPROVE: 80,
+  MANUAL_REVIEW_MIN: 50,
+} as const;
+
+export const GRADE_BASE_SCORES: Record<string, number> = {
+  F: 1000,
+  E: 1200,
+  D: 1400,
+  C: 1600,
+  B: 1800,
+  A: 2000,
+  S: 2800,
+};
+
+export const RANK_SCORES = {
+  PARTICIPATION: 10,
+  THIRD: 60,
+  SECOND: 120,
+  FIRST: 200,
+} as const;
+
+export const RECENCY_WEIGHTS = {
+  WITHIN_6_MONTHS: 1.0,
+  WITHIN_1_YEAR: 0.8,
+  WITHIN_2_YEARS: 0.6,
+  OLDER: 0.4,
+} as const;
+
+export const POINT_REASONS = {
+  RECORD_SUBMISSION: 'RECORD_SUBMISSION',
+  RECORD_AUTO_APPROVED: 'RECORD_AUTO_APPROVED',
+  RECORD_APPROVED: 'RECORD_APPROVED',
+  COMPETITION_REGISTERED: 'COMPETITION_REGISTERED',
+  VIRTUAL_USER_LINKED: 'VIRTUAL_USER_LINKED',
+  ADMIN_GRANT: 'ADMIN_GRANT',
+  PENALTY_FALSE_SUBMISSION: 'PENALTY_FALSE_SUBMISSION',
+  PENALTY_REJECTION: 'PENALTY_REJECTION',
+  ADMIN_DEDUCT: 'ADMIN_DEDUCT',
+  COMPETITION_INFO_REPORTED: 'COMPETITION_INFO_REPORTED',
+} as const;
+
+export const COMPETITION_INFO_REPORT_MAX_POINTS = 200;
